@@ -53,6 +53,7 @@ filterBtns.forEach(btn => {
       el.classList.toggle('hidden-item', !show);
     });
     requestAnimationFrame(revealVisible);
+    fillGrids();
   });
 });
 
@@ -178,3 +179,22 @@ const chapterIO = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('.niche-block[id]').forEach(el => chapterIO.observe(el));
+
+/* ---------- Grades sem buraco ---------- */
+function fillGrid(grid, sel) {
+  const items = Array.from(grid.querySelectorAll(sel)).filter(el => !el.classList.contains('hidden-item'));
+  grid.querySelectorAll(sel).forEach(el => el.classList.remove('wide'));
+  const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+  const colW = (grid.clientWidth - (cols - 1) * parseFloat(getComputedStyle(grid).columnGap)) / cols;
+  grid.style.setProperty('--row', Math.round(colW * 1.25) + 'px');
+  let extra = (cols - items.length % cols) % cols;
+  for (let i = 0; i < items.length && extra > 0; i += 3, extra--) items[i].classList.add('wide');
+}
+function fillGrids() {
+  fillGrid(galleryEl, '.gallery-item');
+  const og = document.getElementById('outrosGrid');
+  if (og) fillGrid(og, '.outros-item');
+}
+document.querySelectorAll('.video-grid').forEach(g => g.style.setProperty('--n', g.querySelectorAll('.video-card').length));
+fillGrids();
+window.addEventListener('resize', fillGrids);
