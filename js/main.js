@@ -183,11 +183,14 @@ document.querySelectorAll('.niche-block[id]').forEach(el => chapterIO.observe(el
 /* ---------- Grades sem buraco ---------- */
 function fillGrid(grid, sel) {
   const items = Array.from(grid.querySelectorAll(sel)).filter(el => !el.classList.contains('hidden-item'));
-  grid.querySelectorAll(sel).forEach(el => el.classList.remove('wide'));
+  grid.querySelectorAll(sel).forEach(el => el.classList.remove('wide', 'big'));
   const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
   const colW = (grid.clientWidth - (cols - 1) * parseFloat(getComputedStyle(grid).columnGap)) / cols;
   grid.style.setProperty('--row', Math.round(colW * 1.25) + 'px');
+  // no celular (2 colunas) a foto destacada ocupa 2x2 e continua vertical, sem cortar demais
+  const big = cols === 2;
   let extra = (cols - items.length % cols) % cols;
+  if (big && extra) extra = 1;
   // fotos de detalhe e ambientação aguentam melhor o formato largo; pessoas ficam por último
   const pref = el => (['detalhes', 'ambientado'].includes(el.dataset.cat) || el.dataset.wideOk) ? 0 : 1;
   const order = items.map((el, i) => [pref(el), i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -198,7 +201,7 @@ function fillGrid(grid, sel) {
     picked.push(i); extra--;
   }
   for (const [, i] of order) { if (extra === 0) break; if (!picked.includes(i)) { picked.push(i); extra--; } }
-  picked.forEach(i => items[i].classList.add('wide'));
+  picked.forEach(i => items[i].classList.add('wide', ...(big ? ['big'] : [])));
 }
 function fillGrids() {
   fillGrid(galleryEl, '.gallery-item');
