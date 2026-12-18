@@ -152,3 +152,29 @@ videoModal.addEventListener('click', (e) => { if (e.target === videoModal) close
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && videoModal.classList.contains('open')) closeVideoModal();
 });
+
+/* ---------- Fotos recolhidas ("ver todas") ---------- */
+document.querySelectorAll('.more-btn').forEach(btn => {
+  const wrap = btn.parentElement.previousElementSibling;
+  const openLabel = btn.textContent;
+  btn.addEventListener('click', () => {
+    const collapsed = wrap.classList.toggle('collapsed');
+    btn.textContent = collapsed ? openLabel : 'Mostrar menos';
+    btn.setAttribute('aria-expanded', String(!collapsed));
+    if (collapsed) btn.closest('.niche-block').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+/* ---------- Capítulo ativo no índice ---------- */
+const chapterLinks = document.querySelectorAll('.chapter-nav a');
+const chapterIO = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    chapterLinks.forEach(a => {
+      const on = a.getAttribute('href') === '#' + entry.target.id;
+      a.classList.toggle('active', on);
+      if (on) a.parentElement.scrollTo({ left: a.offsetLeft - 20, behavior: 'smooth' });
+    });
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('.niche-block[id]').forEach(el => chapterIO.observe(el));
