@@ -26,7 +26,7 @@ const GALLERY = [
   { src: 'assets/img/convidados-3.jpg', cat: 'convidados', label: 'Convidados', w: 1350, h: 1800 },
   { src: 'assets/img/doces-3.jpg', cat: 'detalhes', label: 'Detalhes', w: 1350, h: 1800 },
   { src: 'assets/img/quitutes-2.jpg', cat: 'detalhes', label: 'Detalhes', w: 1350, h: 1800 },
-  { src: 'assets/img/festa-4.jpg', cat: 'festa', label: 'Festa', w: 1350, h: 1800 },
+  { src: 'assets/img/festa-4b.jpg', cat: 'festa', label: 'Festa', w: 1188, h: 1584 },
 ];
 
 const galleryEl = document.getElementById('gallery');
