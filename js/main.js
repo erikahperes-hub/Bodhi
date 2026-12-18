@@ -188,7 +188,17 @@ function fillGrid(grid, sel) {
   const colW = (grid.clientWidth - (cols - 1) * parseFloat(getComputedStyle(grid).columnGap)) / cols;
   grid.style.setProperty('--row', Math.round(colW * 1.25) + 'px');
   let extra = (cols - items.length % cols) % cols;
-  for (let i = 0; i < items.length && extra > 0; i += 3, extra--) items[i].classList.add('wide');
+  // fotos de detalhe e ambientação aguentam melhor o formato largo; pessoas ficam por último
+  const pref = el => (['detalhes', 'ambientado'].includes(el.dataset.cat) || el.dataset.wideOk) ? 0 : 1;
+  const order = items.map((el, i) => [pref(el), i]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const picked = [];
+  for (const [, i] of order) {
+    if (extra === 0) break;
+    if (picked.some(p => Math.abs(p - i) < 3)) continue;
+    picked.push(i); extra--;
+  }
+  for (const [, i] of order) { if (extra === 0) break; if (!picked.includes(i)) { picked.push(i); extra--; } }
+  picked.forEach(i => items[i].classList.add('wide'));
 }
 function fillGrids() {
   fillGrid(galleryEl, '.gallery-item');
