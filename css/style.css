@@ -234,12 +234,13 @@ h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.2;}
 }
 .gallery-item:hover .tag{opacity:1;}
 
-/* ---- Outros eventos ---- */
-.outros-eventos{background:var(--bg);}
-.outros-evento-tag{
+/* ---- Portfolio niche sections ---- */
+.niche-block + .niche-block{margin-top:72px;padding-top:72px;border-top:1px solid var(--line);}
+.niche-tag{
   text-align:center;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--accent);margin:0 0 32px;
 }
+.niche-block .video-grid{margin-top:48px;}
 .outros-grid{
   columns:4 260px;column-gap:18px;margin-top:32px;
 }
@@ -257,7 +258,6 @@ h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.2;}
 }
 
 /* ---- Videos ---- */
-.videos{background:var(--bg);}
 .video-grid{
   display:flex;flex-wrap:wrap;justify-content:center;gap:24px;
 }
