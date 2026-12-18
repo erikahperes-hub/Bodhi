@@ -337,11 +337,13 @@ h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.2;}
 }
 .logo-wall img{height:44px;width:auto;opacity:.72;transition:opacity .35s var(--ease);}
 .logo-wall img.logo-tall{height:68px;}
+.logo-wall img.logo-wide{height:32px;}
 .logo-wall li:hover img{opacity:1;}
 @media (max-width:520px){
   .logo-wall{gap:36px 44px;justify-content:center;}
   .logo-wall img{height:34px;}
   .logo-wall img.logo-tall{height:54px;}
+  .logo-wall img.logo-wide{height:26px;}
 }
 
 /* ---- Serviço ---- */
